@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>백세균 강사 프로필</title>
+<meta name="description" content="디지털 교육과 시니어 AI 활용 분야의 전문 강사 백세균. 스마트폰 활용, AI 실무, 디지털 마케팅, 인생 설계까지 실습 중심으로 강의합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="디지털·AI 교육 전문강사 백세균">
+<meta property="og:description" content="스마트폰 활용부터 AI 실무, 디지털 마케팅, 인생 설계까지 실습 중심 강의">
+<meta property="og:image" content="avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: 신뢰감 있는 강사의 디지털 명함, 차분하고 또렷하게
+   IDEA   접으면 명함, 펼치면 강의 안내 리플릿 — QR로 들어온 기관 담당자와 수강생이 바로 연락
+   PICTURE 교수님 정장 프로필 사진이 첫 화면의 중심, 네이비 띠 위의 크림색 액자 / 저서는 책등이 보이는 책 표지 줄
+   COLOUR 딥 네이비→틸 그라데이션 띠(#102338→#1f474e), 민트 #a8ebd2 강조, 크림 #f6f5ec 액자·옅은 구역
+   TYPE   IBM Plex Sans KR 700 이름·제목 + 같은 글꼴 400 본문(17px, 시니어 가독성)
+   LAYOUT PC: 사진 왼쪽 + 이름·소개·버튼 오른쪽 / 휴대폰: 사진 → 이름 → 큰 연결 버튼 순 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1826);--ink:light-dark(#10233a,#e8f0ee);--mut:light-dark(#4b5b6b,#a7b8bd);--line:light-dark(#e4e3d8,#21384a);--tint:light-dark(#f6f5ec,#0f2131);--card:light-dark(#ffffff,#112437);--ic:light-dark(#e2f5ed,#16303f);--blue:light-dark(#1b6b60,#a8ebd2);--mint:#a8ebd2;--cream:#f6f5ec;--navy:#10233a;--band:linear-gradient(100deg,#102338 0%,#132e45 48%,#1f474e 100%);--grid:linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px) 0 0/44px 44px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,40px);font-weight:700}
+.lead{color:var(--mut);margin:10px 0 0;max-width:40em}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.hero{background:var(--grid),var(--band);color:#fff;padding-top:20px}
+.nav{display:flex;align-items:center;gap:20px;margin-bottom:clamp(28px,4vw,48px)}
+.nav b{font-size:18px;margin-right:auto}
+.nav .scroll{display:flex;gap:4px;overflow-x:auto}
+.nav .scroll a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:99px;color:#fff;opacity:.9}
+.nav .scroll a:hover,.nav .scroll a:focus-visible{background:rgb(255 255 255/.16);opacity:1;outline:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.photo{background:var(--cream);border-radius:24px;padding:12px;box-shadow:0 22px 40px -18px rgb(0 0 0/.55)}
+.photo img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.role{font-size:18px;font-weight:700;color:var(--mint);margin:0 0 10px}
+.hero h1{font-size:clamp(52px,8vw,80px);line-height:1;font-weight:700}
+.sub{font-size:18px;margin:14px 0 0;opacity:.95;line-height:1.55}
+.nw{white-space:nowrap}
+.intro{font-size:18px;margin:20px 0 0;max-width:34em;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{font-size:15px;padding:6px 14px;border-radius:99px;background:rgb(255 255 255/.04);border:1px solid rgb(255 255 255/.3)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer;border:2px solid transparent}
+.btn.hot{background:var(--mint);color:var(--navy)}
+.btn.hot:hover{filter:brightness(1.06)}
+.btn.ghost{background:rgb(255 255 255/.03);color:#fff;border-color:rgb(255 255 255/.45)}
+.btn.ghost:hover{background:rgb(255 255 255/.12)}
+.btn:focus-visible,.tile:focus-visible,.mini:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5fd3b0;outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.tile{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%}
+.tile:hover{border-color:var(--blue)}
+.tile .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--ic);color:var(--blue);flex:none}
+.tile b{display:block;font-size:18px;line-height:1.3}
+.tile small{display:block;font-size:14px;color:var(--mut);line-height:1.35;overflow-wrap:anywhere}
+.tile.off{cursor:default;opacity:.55}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.track{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column}
+.track .who{font-size:15px;color:var(--blue);font-weight:700;margin:0}
+.track h3{font-size:26px;margin:6px 0 8px}
+.track .for{font-size:15px;color:var(--mut);margin:0 0 14px}
+.track ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.track li{display:flex;gap:10px;align-items:flex-start}
+.track li svg{width:20px;height:20px;margin-top:4px;color:var(--blue)}
+.track .form{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.track ul+.form{margin-top:18px}
+
+.career{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:start;margin-top:32px}
+.career img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%;position:sticky;top:24px}
+.grp{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.grp:last-child{border-bottom:1px solid var(--line)}
+.grp h3{font-size:17px;color:var(--blue)}
+.grp ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.grp li span{color:var(--mut);font-size:15px}
+.grp ul.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+
+.tinted{background:var(--tint)}
+.books{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:32px;list-style:none;padding:0}
+.book{aspect-ratio:3/4;border-radius:5px 14px 14px 5px;padding:20px 14px 16px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:inset 9px 0 0 rgb(0 0 0/.2),0 14px 22px -14px rgb(0 0 0/.55)}
+.book b{font-size:17px;line-height:1.4;font-weight:700}
+.book i{display:block;width:32px;height:3px;border-radius:2px;background:currentColor;opacity:.55}
+.book:nth-child(4n+1){background:var(--band);color:#fff}
+.book:nth-child(4n+2){background:#1f6f64;color:#fff}
+.book:nth-child(4n+3){background:var(--cream);color:var(--navy);box-shadow:inset 9px 0 0 #d9d5c3,0 14px 22px -14px rgb(0 0 0/.45)}
+.book:nth-child(4n+4){background:var(--mint);color:var(--navy);box-shadow:inset 9px 0 0 #7fcfb3,0 14px 22px -14px rgb(0 0 0/.45)}
+.now{display:flex;align-items:center;gap:18px;margin-top:28px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.now .tag{flex:none;font-size:15px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--mint);color:var(--navy)}
+.now b{display:block;font-size:19px;line-height:1.35}
+.now span:not(.tag){display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.subh{font-size:20px;margin-top:32px}
+.subh+.books{margin-top:16px}
+.book.more{background:transparent;color:var(--mut);border:2px dashed var(--line);box-shadow:none;justify-content:center;align-items:center;text-align:center}
+
+.rows{margin-top:28px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.row .when{font-weight:700;color:var(--blue);white-space:nowrap}
+.row .where{font-weight:700}
+.row .what{color:var(--mut)}
+
+.ask{background:var(--grid),var(--band);color:#fff}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,56px);align-items:start}
+.ask .lead{color:#fff;opacity:.92}
+.ask ol{margin:22px 0 0;padding-left:1.3em;display:grid;gap:6px}
+.ask ol li::marker{color:var(--mint);font-weight:700}
+.direct{margin-top:26px;display:grid;gap:10px}
+.dl{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgb(255 255 255/.12)}
+.dl b{min-width:6em;color:var(--mint)}
+.dl span{flex:1;overflow-wrap:anywhere}
+.mini{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgb(255 255 255/.6);background:transparent;color:#fff;font-family:inherit;font-weight:500;font-size:15px;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none}
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,30px)}
+.panel h3{font-size:22px;margin-bottom:4px}
+.panel p{margin:0 0 16px;color:var(--mut);font-size:15px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fgrid .full{grid-column:1/-1}
+label{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+input,select,textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.fbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fbtn .btn{flex:1 1 9em;min-height:50px;padding:0 16px}
+.btn.blue{background:var(--blue);color:light-dark(#fff,#10233a)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+
+footer{padding:28px max(5vw,16px) 40px;color:var(--mut);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer p{margin:0}
+footer a{color:var(--blue)}
+
+.modal{position:fixed;inset:0;background:rgb(6 14 32/.6);display:none;place-items:center;padding:16px;z-index:20}
+.modal.on{display:grid}
+.card{width:min(440px,100%);background:var(--card);color:var(--ink);border-radius:24px;overflow:hidden;max-height:calc(100svh - 32px);overflow-y:auto}
+.card .top{background:var(--grid),var(--band);color:#fff;padding:24px;display:flex;gap:16px;align-items:center}
+.card .top img{width:84px;height:84px;border-radius:50%;border:3px solid var(--cream);flex:none}
+.card .top b{font-size:28px;display:block;line-height:1.1;margin-bottom:4px}
+.card .top small{font-size:15px;opacity:.92;line-height:1.45;display:block}
+.card ul{list-style:none;margin:0;padding:18px 24px;display:grid;gap:8px;font-size:16px}
+.card li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}
+.card li span:first-child{color:var(--mut)}
+.card li span:last-child{overflow-wrap:anywhere}
+.card .fbtn{padding:0 24px 24px;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+
+@media (prefers-reduced-motion:no-preference){.photo{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+@media (max-width:900px){.tracks{grid-template-columns:minmax(0,1fr)}.agrid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:8em minmax(0,1fr)}.row .what{grid-column:2}.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.book{aspect-ratio:auto;min-height:112px}}
+@media (max-width:720px){.hgrid{grid-template-columns:minmax(0,1fr);gap:24px}.photo img{aspect-ratio:5/4;object-position:50% 14%}.career{grid-template-columns:minmax(0,1fr)}.career img{aspect-ratio:4/3;object-position:50% 12%;position:static}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{margin-bottom:24px}.nav b{display:none}.nav .scroll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;overflow:visible}.nav .scroll a{text-align:center;padding:9px 4px;background:rgb(255 255 255/.08);white-space:nowrap}}
+@media (max-width:480px){.now{flex-direction:column;align-items:flex-start;gap:10px}.tile{flex-direction:column;align-items:flex-start;gap:10px;min-height:0}.grp{grid-template-columns:minmax(0,1fr);gap:6px}.grp ul.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:4px}.row .what{grid-column:auto}.fgrid{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:56px}.dl{flex-wrap:wrap}.dl b{min-width:0}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <nav class="nav" aria-label="페이지 메뉴">
+      <b>백세균</b>
+      <div class="scroll">
+        <a href="#connect">바로 연결</a><a href="#lectures">강의 분야</a><a href="#career">경력</a><a href="#books">집필</a><a href="#record">출강</a><a href="#ask">강의 문의</a>
+      </div>
+    </nav>
+    <div class="hgrid">
+      <div class="photo"><img src="suit.jpg" alt="백세균 강사 프로필 사진" width="800" height="1000"></div>
+      <div>
+        <p class="role">디지털 교육 · 시니어 AI 활용 전문강사</p>
+        <h1>백세균</h1>
+        <p class="sub"><span class="nw">실버밸런스 대표</span> · <span class="nw">디지털콘텐츠그룹 강북구 지국장</span><br>인하대학교 경영대학원 <span class="nw">박사(지속가능경영학)</span></p>
+        <p class="intro">기업 현장에서 쌓은 경영 경험을 바탕으로 디지털·AI 교육을 하고 있습니다. 스마트폰 활용, AI 실무, 디지털 마케팅, 인생 설계까지 실습 중심으로 강의합니다. 퇴직자·시니어 교육을 중심으로 공공기관·대학·기업 현장에서 교육생이 배운 내용을 바로 쓰도록 돕습니다.</p>
+        <ul class="chips">
+          <li>스마트폰 활용</li><li>AI·챗GPT 실무</li><li>SNS·유튜브 마케팅</li><li>디지털 범죄예방</li><li>퇴직 예정자 교육</li><li>기업 컨설팅</li>
+        </ul>
+        <div class="cta">
+          <a class="btn hot" href="#ask">강의 문의하기</a>
+          <button class="btn ghost" type="button" id="openCard">명함 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="connect">
+    <div class="wrap">
+      <h2>바로 연결</h2>
+      <p class="lead">전화·문자·카카오톡·메일 중 편하신 방법으로 연락 주세요.</p>
+      <div class="tiles" id="tiles"></div>
+      <p class="note" id="pending"></p>
+    </div>
+  </section>
+
+  <section class="band tinted" id="lectures">
+    <div class="wrap">
+      <h2>대상별 강의 분야</h2>
+      <p class="lead">듣는 분의 눈높이와 현장에 맞춰 세 갈래로 강의합니다. 모든 과정은 직접 따라 해 보는 실습이 중심입니다.</p>
+      <div class="tracks" id="tracks"></div>
+    </div>
+  </section>
+
+  <section class="band" id="career">
+    <div class="wrap">
+      <h2>경력과 자격</h2>
+      <p class="lead">보안 기업의 연구소장과 기술본부장으로 일한 경영 경험을 이제 디지털·AI 교육으로 나눕니다.</p>
+      <div class="career">
+        <img src="hero.jpg" alt="검은 셔츠 차림의 백세균 강사" width="880" height="1100">
+        <div id="groups"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tinted" id="books">
+    <div class="wrap">
+      <h2>집필 내역</h2>
+      <p class="lead">강의 현장에서 쌓은 경험을 스마트폰·AI 활용서로 펴냈고, 지금은 실버밸런스 교육 과정 교재를 쓰고 있습니다.</p>
+      <div class="now">
+        <span class="tag">집필 중</span>
+        <div><b>AI 마스터 전문가 양성과정 교재 시리즈</b><span>제1권 『생성형 AI 활용 및 마케팅 콘텐츠 제작』 · 실버밸런스 교육 과정 교재</span></div>
+      </div>
+      <h3 class="subh">출간 저서</h3>
+      <ul class="books" id="bookList"></ul>
+    </div>
+  </section>
+
+  <section class="band" id="record">
+    <div class="wrap">
+      <h2>주요 출강과 강연</h2>
+      <p class="lead">대학원·산학협력 특강부터 주민센터 정규 과정까지, 기업체·공공기관·평생교육원 등 다양한 현장에서 강의하고 있습니다.</p>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <section class="band ask" id="ask">
+    <div class="wrap agrid">
+      <div>
+        <h2>강의 문의</h2>
+        <p class="lead">아래 내용을 알려주시면 기관과 수강생에 맞춘 강의 구성을 제안드립니다.</p>
+        <ol>
+          <li>기관명과 담당자 연락처</li>
+          <li>교육 대상과 인원</li>
+          <li>희망 일정과 시간(특강 또는 정규 과정)</li>
+          <li>장소와 실습 환경(스마트폰·노트북·와이파이)</li>
+          <li>원하시는 주제</li>
+        </ol>
+        <div class="direct" id="direct"></div>
+      </div>
+      <form class="panel" id="qform" novalidate>
+        <h3>문의 내용 작성</h3>
+        <p>작성하신 내용은 이 화면에 저장되지 않으며, 메일·문자로 보내거나 복사해 쓰실 수 있습니다.</p>
+        <div class="fgrid">
+          <div><label for="fOrg">기관명</label><input id="fOrg" autocomplete="organization" placeholder="예: ○○복지관"></div>
+          <div><label for="fWho">담당자 성함·연락처</label><input id="fWho" placeholder="예: 김○○ 팀장 010-"></div>
+          <div><label for="fTarget">교육 대상·인원</label><input id="fTarget" placeholder="예: 65세 이상 20명"></div>
+          <div><label for="fWhen">희망 일정</label><input id="fWhen" placeholder="예: 12월 둘째 주 화요일 오후"></div>
+          <div class="full"><label for="fTopic">희망 주제</label>
+            <select id="fTopic">
+              <option>스마트폰 활용·생활 속 AI</option>
+              <option>AI챗GPT·노코딩 AI 데이터 분석</option>
+              <option>SNS 마케팅·유튜브 크리에이터</option>
+              <option>디지털 리터러시·스마트워크</option>
+              <option>디지털 범죄예방(일반인·장애인)</option>
+              <option>퇴직 예정자·경력단절 여성 교육</option>
+              <option>지속가능경영·ESG·기업 컨설팅</option>
+              <option>기타(아래에 적어 주세요)</option>
+            </select></div>
+          <div class="full"><label for="fMemo">추가로 전하실 말씀</label><textarea id="fMemo" placeholder="교육 시간, 예산, 장소 등"></textarea></div>
+        </div>
+        <div class="fbtn">
+          <button class="btn blue" type="button" id="sendMail">메일로 보내기</button>
+          <button class="btn blue" type="button" id="sendSms">문자로 보내기</button>
+          <button class="btn line" type="button" id="copyQ">내용 복사</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><p>실버밸런스 대표 · 디지털콘텐츠그룹 강북구 지국장 백세균</p><p id="faddr"></p></div>
+    <p id="flinks"></p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="cardName">
+  <div class="card">
+    <div class="top"><img src="avatar.jpg" alt="" width="84" height="84"><div><b id="cardName">백세균</b><small>경영학 박사<br>AI·스마트폰 활용 교육 전문가<br>실버밸런스 대표</small></div></div>
+    <ul id="cardList"></ul>
+    <div class="fbtn">
+      <button class="btn blue" type="button" id="saveV">연락처 저장</button>
+      <button class="btn line" type="button" id="closeCard">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ===== 연락처·링크는 여기만 고치면 페이지 전체에 반영됩니다 ===== */
+const C={
+  name:'백세균', org:'실버밸런스', title:'대표', role:'디지털 교육 · 시니어 AI 활용 전문강사',
+  phone:'010-5638-0124',
+  kakao:'doctor_baik',          /* 카카오톡 ID */
+  email:'sgbaik@naver.com',
+  addr:'서울시 강북구 노해로8길 22, 4층 401호',
+  blog:'https://blog.naver.com/sb_smart60',
+  insta:'https://www.instagram.com/doctor_baik/',
+  fb:'https://www.facebook.com/share/1AHSpY7ckc/',
+  dcg:'https://digitalcontentgroup.com'
+};
+
+const I={
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  sms:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  kakao:'<path d="M12 4C7 4 3 7.1 3 11c0 2.4 1.6 4.6 4 5.8L6 21l4.3-2.9c.6.1 1.1.1 1.7.1 5 0 9-3.1 9-7.1S17 4 12 4z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  blog:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 16V8l6 8V8"/>',
+  insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
+  fb:'<path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H6v4h2v7h4v-7h3l.5-4H12V8a1 1 0 0 1 1-1h2z"/>',
+  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/>',
+  check:'<path d="m5 12 4 4 10-10"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>'
+};
+const svg=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits=s=>s.replace(/[^0-9+]/g,'');
+const $=id=>document.getElementById(id);
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+
+const toastEl=$('toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2600)};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m||'복사했습니다')}catch(e){toast('복사가 막혀 있습니다. 길게 눌러 직접 복사해 주세요')}};
+
+/* 바로 연결 */
+const tiles=[
+  {k:'phone',b:'휴대폰',s:C.phone,h:C.phone&&'tel:'+digits(C.phone)},
+  {k:'sms',b:'문자',s:C.phone,h:C.phone&&'sms:'+digits(C.phone)},
+  {k:'kakao',b:'카카오톡',s:'ID: '+C.kakao,btn:'kakao'},
+  {k:'mail',b:'이메일',s:C.email,h:C.email&&'mailto:'+C.email},
+  {k:'blog',b:'네이버 블로그',s:'디지털 도우미 백세균',h:C.blog,ext:1},
+  {k:'insta',b:'인스타그램',s:'@doctor_baik',h:C.insta,ext:1},
+  {k:'fb',b:'페이스북',s:'소식과 강의 현장',h:C.fb,ext:1},
+  {k:'card',b:'명함 보기',s:'연락처 저장',btn:'card'}
+];
+$('tiles').innerHTML=tiles.map(t=>{
+  const inner=`<span class="ic">${svg(t.k)}</span><span><b>${esc(t.b)}</b><small>${esc(t.s||'정보 입력 전')}</small></span>`;
+  if(t.btn)return `<button class="tile" type="button" data-${t.btn}>${inner}</button>`;
+  if(!t.h)return `<div class="tile off" aria-disabled="true">${inner}</div>`;
+  return `<a class="tile" href="${esc(t.h)}"${t.ext?' target="_blank" rel="noopener"':''}>${inner}</a>`;
+}).join('');
+$('pending').textContent=`사무실: ${C.addr}`;
+const kakaoMsg='카카오톡 ID를 복사했습니다. 카카오톡 친구 추가 > ID로 추가에 붙여 넣어 주세요';
+document.querySelector('[data-kakao]').addEventListener('click',()=>copy(C.kakao,kakaoMsg));
+
+/* 강의 분야 */
+const tracks=[
+  {who:'Track 1',h:'시니어·퇴직 예정자',f:'복지관 · 주민센터 · 평생교육원 · 공공기관 · 기업',
+   l:['스마트폰 활용과 스마트폰 사진 촬영','생활 속 AI·챗GPT 활용','일반인·장애인 대상 디지털 범죄예방 교육','기업체·공공기관 퇴직 예정자 교육과 인생 설계','경력단절 여성 대상 직무 교육'],
+   m:'특강 · 4~12주 정규 과정 · 1인 1폰 실습'},
+  {who:'Track 2',h:'기업·공공기관·소상공인',f:'공공기관 · 기업체 · 중소기업 · 소상공인',
+   l:['AI챗GPT 및 노코딩 AI 데이터 분석','업무생산성을 높이는 중소기업 스마트워크','공공기관·기업체 디지털 리터러시','SNS 마케팅: 블로그·인스타그램·페이스북','유튜브 크리에이터 교육'],
+   m:'특강 · 워크숍 · 노트북 실습 · 기업 교육'},
+  {who:'Track 3',h:'경영·컨설팅·특강',f:'대학·대학원 · 기업 임원 · 산업 컨퍼런스',
+   l:['기업체 컨설팅: 조직 관리, 연구, 구매 전략','지속가능경영·ESG 특강','보안 산업 발전 방향과 첨단 보안기술 트렌드','AI 인문학: AI와 대화하며 나를 이해하는 질문'],
+   m:'대학원 특강 · 산학협력 강의 · 컨퍼런스 강연 · 컨설팅'}
+];
+$('tracks').innerHTML=tracks.map(t=>`<article class="track"><p class="who">${esc(t.who)}</p><h3>${esc(t.h)}</h3><p class="for">${esc(t.f)}</p><ul>${t.l.map(x=>`<li>${svg('check')}<span>${esc(x)}</span></li>`).join('')}</ul><p class="form">${esc(t.m)}</p></article>`).join('');
+
+/* 경력과 자격 */
+const groups=[
+  {h:'현재',l:[['실버밸런스 대표','시니어·소상공인·기업 대상 AI·디지털 리터러시 교육'],['디지털콘텐츠그룹 강북구 지국장','SNS소통연구소 · 소통대학교'],['디지털콘텐츠 평생교육원 교수',''],['SNS소통연구소 교수',''],['한국경영인증원 ESG 전문위원','']]},
+  {h:'이전',l:[['SK쉴더스 보안기술연구소장',''],['SK쉴더스 사내강사',''],['ADT CAPS 기술본부장',''],['Tyco Safety Product Group Director',''],['중소기업 경영 컨설턴트','']]},
+  {h:'학력·논문',l:[['인하대학교 경영대학원 박사(지속가능경영학)','논문: 구성원이 인식하는 기업의 CSR활동 추진 동기요인이 직무성과에 미치는 영향']]},
+  {h:'자격',two:1,l:[['스마트폰 활용지도사 1급',''],['AI챗GPT전문지도사 1급',''],['AI-POT(AI프롬프트활용능력) 1급',''],['AIBT(AI 비즈니스활용능력) 2급',''],['AI마케팅전문지도사 1급',''],['디지털 범죄 예방 교육 전문지도사 1급',''],['유튜브 크리에이터 전문지도사 1급',''],['컴퓨터활용능력 2급',''],['사회복지사 2급',''],['디지털복지사 3급','']]},
+  {h:'나눔',l:[['참사랑나누미 회원','지적장애인 창작미술 교육 봉사']]}
+];
+$('groups').innerHTML=groups.map(g=>`<div class="grp"><h3>${esc(g.h)}</h3><ul${g.two?' class="two"':''}>${g.l.map(([a,b])=>`<li>${esc(a)}${b?`<br><span>${esc(b)}</span>`:''}</li>`).join('')}</ul></div>`).join('');
+
+/* 대표 저서 */
+const books=['업무 속도를 2배 높이는 AI 활용법','AI 마케팅 실전 강의 교과서','1등 비서! 스마트폰 제대로 활용하기','이제 나도 스마트폰 달인!','스마트폰 교육의 정석','일상이 예술이 되는 순간: 스마트폰 사진 촬영의 비밀','AI 시대, 부모님이 꼭 알아야 할 디지털 상식','부모님을 위한 스마트폰 교과서','부모님을 위한 AI교과서'];
+$('bookList').innerHTML=books.map(b=>`<li class="book"><b>${esc(b)}</b><i></i></li>`).join('')+'<li class="book more"><b>외 4권</b></li>';
+
+/* 출강·강연 */
+const rows=[
+  ['대학원 특강','인하대학교 경영대학원','지속가능경영학 과정 특강'],
+  ['산학협력 특강','인천대학교','보안 산업 발전 방향'],
+  ['컨퍼런스 강연','시큐리티 월드 컨퍼런스','첨단 보안기술 트렌드'],
+  ['2026. 11','대전디자인진흥원','‘2026 디지털닥터’ 신규 컨설턴트 집체교육: 매장 진단과 디지털·AI 기초'],
+  ['분기별 12주','의정부 송산1동 주민센터','‘스마트폰과 모바일’ 정규 과정: 기초부터 생성형 AI까지'],
+  ['4회 과정','서울 광진구','액티브 시니어 스쿨 AI 과정'],
+  ['다수 출강','기업체 · 공공기관 · 평생교육원','의정부·성남·서울 서초 등 수도권 기관 디지털·AI 강의']
+];
+$('rows').innerHTML=rows.map(r=>`<div class="row"><span class="when">${esc(r[0])}</span><span class="where">${esc(r[1])}</span><span class="what">${esc(r[2])}</span></div>`).join('');
+
+/* 직접 연락 */
+const direct=[['휴대폰',C.phone],['카카오톡 ID',C.kakao],['이메일',C.email],['사무실',C.addr]];
+$('direct').innerHTML=direct.map(([k,v],i)=>`<div class="dl"><b>${esc(k)}</b><span>${esc(v||'정보 입력 전')}</span><button class="mini" type="button" data-copy="${i}"${v?'':' disabled'}>${svg('copy')}복사</button></div>`).join('');
+$('direct').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b&&!b.disabled)copy(direct[+b.dataset.copy][1],direct[+b.dataset.copy][0]+' 정보를 복사했습니다')});
+
+/* 문의 양식 */
+const q=()=>{const v=id=>$(id).value.trim();return `[강의 문의]\n기관명: ${v('fOrg')}\n담당자: ${v('fWho')}\n대상·인원: ${v('fTarget')}\n희망 일정: ${v('fWhen')}\n희망 주제: ${v('fTopic')}\n추가 내용: ${v('fMemo')}`};
+const sm=$('sendMail'),ss=$('sendSms');
+if(!C.email)sm.disabled=true;if(!C.phone)ss.disabled=true;
+sm.addEventListener('click',()=>{location.href=`mailto:${C.email}?subject=${encodeURIComponent('[강의 문의] '+$('fOrg').value.trim())}&body=${encodeURIComponent(q())}`;toast('메일 앱을 여는 중입니다. 열리지 않으면 내용 복사를 눌러 주세요')});
+ss.addEventListener('click',()=>{location.href=`sms:${digits(C.phone)}?&body=${encodeURIComponent(q())}`;toast('문자 앱을 여는 중입니다. 열리지 않으면 내용 복사를 눌러 주세요')});
+$('copyQ').addEventListener('click',()=>copy(q(),'문의 내용을 복사했습니다'));
+
+/* 명함 */
+const modal=$('modal');
+const cardRows=[['휴대폰',C.phone],['카카오톡',C.kakao],['이메일',C.email],['블로그','blog.naver.com/sb_smart60'],['사무실',C.addr]];
+$('cardList').innerHTML=cardRows.map(([k,v])=>`<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join('');
+const openCard=()=>{modal.classList.add('on');$('closeCard').focus()};
+const closeCard=()=>modal.classList.remove('on');
+$('openCard').addEventListener('click',openCard);
+document.querySelector('[data-card]').addEventListener('click',openCard);
+$('closeCard').addEventListener('click',closeCard);
+modal.addEventListener('click',e=>{if(e.target===modal)closeCard()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
+const vcard=()=>['BEGIN:VCARD','VERSION:3.0','N:백;세균;;;','FN:백세균',`ORG:${C.org}`,`TITLE:${C.title} / 경영학 박사 · AI·스마트폰 활용 교육 전문가`,`TEL;TYPE=CELL:${C.phone}`,`EMAIL;TYPE=INTERNET:${C.email}`,'ADR;TYPE=WORK:;;노해로8길 22\, 4층 401호;강북구;서울특별시;;대한민국',`URL:${C.blog}`,`NOTE:카카오톡 ID ${C.kakao}`,'END:VCARD'].join('\r\n');
+const plain=()=>[`${C.name} ${C.title} (${C.org})`,'경영학 박사 · AI·스마트폰 활용 교육 전문가',`휴대폰 ${C.phone}`,`카카오톡 ID ${C.kakao}`,`이메일 ${C.email}`,`사무실 ${C.addr}`,`블로그 ${C.blog}`].join('\n');
+if(framed)$('saveV').textContent='연락처 복사';
+$('saveV').addEventListener('click',()=>{
+  if(framed){copy(plain(),'연락처를 복사했습니다');return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([vcard()],{type:'text/vcard;charset=utf-8'}));a.download='백세균.vcf';document.body.appendChild(a);a.click();a.remove();toast('연락처 파일을 내려받았습니다')}catch(e){copy(plain(),'연락처 내용을 복사했습니다')}
+});
+
+/* 바닥글 */
+$('faddr').textContent=`사무실 ${C.addr} · 휴대폰 ${C.phone}`;
+$('flinks').innerHTML=[['블로그',C.blog],['인스타그램',C.insta],['페이스북',C.fb],['디지털콘텐츠그룹',C.dcg]].map(([k,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(' · ')+' · © 2026 실버밸런스';
+}
+</script>
+</body>
+</html>
